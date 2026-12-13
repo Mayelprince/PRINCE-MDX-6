@@ -102,6 +102,7 @@ refreshApiBaseUrl();
 setInterval(refreshApiBaseUrl, 5 * 60 * 1000).unref?.();
 const chatbotApiUrl = process.env.CHATBOT_API_URL || 'https://ch.at/v1/chat/completions';
 const sessiondburl = process.env.KEITH_SESSION_DATABASE_URL || 'postgresql://postgres.bclwspunrtqquptwxubd:6KtUBaE*fbzYHZb@aws-1-eu-west-1.pooler.supabase.com:5432/postgres';
+global.KEITH_SESSION_DATABASE_URL = sessiondburl;
 const blockedGroupJid = '120363027596851454@g.us';
 const fs = require("fs-extra");
 const mime = require('mime-types');
