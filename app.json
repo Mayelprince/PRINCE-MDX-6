@@ -1,0 +1,100 @@
+{
+  "name": "PRINCE-MDX-V6",
+  "description": "This is a simple whatsapp bot built with nodejs to make your WhatsApp enjoyable",
+  "keywords": [
+    "bot",
+    "whatsapp",
+    "prince-mdx-v6",
+    "whatsapp-stickers",
+    "anime",
+    "whatsapp-bot",
+    "whatsapp-sticker-bot",
+    "whatsapp-botto",
+    "baileys",
+    "baileys-md",
+    "md-bot"
+  ],
+  "website": "https://host.princetechn.com",
+  "repository": "https://github.com/Mayelprince/PRINCE-MDX-6",
+  "logo": "https://files.manuscdn.com/user_upload_by_module/session_file/310519664048213234/inzPZtQtIQGnZJsC.png",
+  "success_url": "/",
+  "env": {
+    "OWNER_NUMBER": {
+      "description": "Bot owner phone number without + or spaces. Example: 254748387615, 254796299159",
+      "required": false
+    },
+    "SESSION": {
+      "description": "Your WhatsApp session ID",
+      "required": true
+    },
+    "AUTOVIEW_STATUS": {
+      "description": "Auto view WhatsApp status (true/false)",
+      "value": "false",
+      "required": false
+    },
+    "AUTOLIKE_STATUS": {
+      "description": "Auto like WhatsApp status (true/false)",
+      "value": "true",
+      "required": false
+    },
+    "STATUS_LIKE_EMOJIS": {
+      "description": "Emojis to use for liking status (comma-separated)",
+      "value": "💚,🫟",
+      "required": false
+    },
+    "PREFIX": {
+      "description": "Bot command prefix",
+      "value": ".",
+      "required": false
+    },
+    "BOT_EXPIRATION_DATE": {
+      "description": "Choose your preferred bot expiration date in the format dd/mm/yy",
+      "value": "11/03/2040",
+      "required": false
+    },
+    "BOT_PIC": {
+      "description": "Bot profile picture URL",
+      "value": "https://files.manuscdn.com/user_upload_by_module/session_file/310519664048213234/inzPZtQtIQGnZJsC.png",
+      "required": false
+    },
+    "BOTNAME": {
+      "description": "Bot display name",
+      "value": "PRINCE-MDX-V6",
+      "required": false
+    
+    },
+    "WHATSAPP_USERNAME": {
+      "description": "add any of your whatsapp username. this help in bot sudo default. example; veske_rs",
+      "value": "keithkeizzah",
+      "required": false
+      
+    },
+    "AUTO_SOCIAL_DOWNLOAD": {
+      "description": "When enabled true bot will automatically download social media videos when you share the url example for tiktok instagram youtube and many more",
+      "value": "false",
+      "required": false
+    },
+    "OWNER_NAME": {
+      "description": "Your bot name",
+      "value": "PRINCE-MDX-V6",
+      "required": false
+    },
+    "MODE": {
+      "description": "Bot operation mode (public/private)",
+      "value": "public",
+      "required": false
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+    }
+  ],
+  "stack": "heroku-24",
+  "addons": [
+    {
+      "plan": "heroku-postgresql:essential-0",
+      "as": "DATABASE"
+    }
+  ]
+}
