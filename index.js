@@ -3586,7 +3586,7 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
 
     const repliedMessage = ms.message?.extendedTextMessage?.contextInfo?.quotedMessage || null;
     const type = getContentType(ms.message);
-    const pushName = ms.pushName || 'Keith-Md User';
+    const pushName = ms.pushName || 'PRINCE MD User';
     const quoted =
         type == 'extendedTextMessage' &&
         ms.message.extendedTextMessage.contextInfo != null
@@ -4401,11 +4401,11 @@ if (connection === "open") {
 
     // Multi-colored text
     console.log(chalk.magentaBright('✨ ') +
-                chalk.cyanBright('KEITH MD') +
+                chalk.cyanBright('PRINCE MD') +
                 chalk.magentaBright(' ✨') +
                 chalk.blueBright(' is now active and connected!\n'));
 
-    KeithLogger.success("✅ keith md is active , enjoy 😀");
+    KeithLogger.success("✅ PRINCE Md is active , enjoy 😀");
     reconnectAttempts = 0;
     startAutoBio();
     botExpirationDate();
@@ -4426,7 +4426,7 @@ if (connection === "open") {
     ║ ᴍᴏᴅᴇ ${currentMode}
     ║ ᴘʀᴇғɪx [ ${currentPrefix || 'none'} ]
     ║ host your bot here ✅️
-    ║ hosting.keithsite.lol
+    ║ host.princetechn.com
     ╰═════════════⊷
 `;
 
