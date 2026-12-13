@@ -337,7 +337,7 @@ class KeithLogger {
 
             console.log('');
             console.log(ColorGradient.gradient('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', gradients.royal, 1.5));
-            console.log(ColorGradient.shimmer('♛  K E I T H - M D  ♛', gradients.royal, 0.5));
+            console.log(ColorGradient.shimmer('♛  P R I N C E - M D  ♛', gradients.royal, 0.5));
             console.log(ColorGradient.gradient('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', gradients.royal, 1.5));
 
             const badgeColors = isBroadcast || isChannel ? gradients.royal : gradients.crystal;
