@@ -86,29 +86,7 @@ keith({
     const pingSpeed = Date.now() - msgTime;
 
     const pingText = `${botname} speed\n\n${pingSpeed} ms`;
-    // Primary path: the exact invocation that worked on npm keithbaileys --
-    // a direct, unguarded client.sendInappSignup call with no quoted and
-    // no sendMessage attempt before it. The previous sendMessage-first
-    // version was the bug: keithbaileys2's sendMessage native-flow path
-    // resolves even when WhatsApp drops the card (and stamps a
-    // <bot biz_bot="1"/> node on private chats), so the command marked
-    // itself "delivered" and never reached sendInappSignup or the text
-    // fallback -- reaction, then silence. Plain text is kept only as a
-    // fallback for when sendInappSignup itself throws.
-    try {
-      if (typeof client.sendInappSignup !== 'function') {
-        throw new Error('client.sendInappSignup is not available');
-      }
-      await client.sendInappSignup(from, {
-        text: pingText,
-        title: botname,
-        subtitle: "Ping Test",
-        footer: "Latency Monitor"
-      });
-    } catch (signupErr) {
-      console.error("Ping sendInappSignup error:", signupErr);
-      await client.sendMessage(from, { text: pingText }, { quoted: mek });
-    }
+    await client.sendMessage(from, { text: pingText }, { quoted: mek });
   } catch (err) {
     console.error("Ping error:", err);
     await reply("\u274c Sorry, could not check speed. Please try again.");
