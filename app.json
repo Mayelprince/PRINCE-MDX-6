@@ -20,7 +20,7 @@
   "success_url": "/",
   "env": {
     "OWNER_NUMBER": {
-      "description": "Bot owner phone number without + or spaces. Example: 254748387615, 254796299159",
+      "description": "Bot owner phone number without + or spaces. Example: 237682698517",
       "required": false
     },
     "SESSION": {
@@ -54,7 +54,7 @@
     },
     "BOT_PIC": {
       "description": "Bot profile picture URL",
-      "value": "https://files.manuscdn.com/user_upload_by_module/session_file/310519664048213234/inzPZtQtIQGnZJsC.png",
+      "value": "https://u.pone.rs/ugtjhpoy.jpeg",
       "required": false
     },
     "BOTNAME": {
