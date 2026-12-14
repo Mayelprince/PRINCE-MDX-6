@@ -182,7 +182,7 @@ keith({
           ],
           messageParamsJson: JSON.stringify({
             limited_time_offer: {
-              text: 'Advert: keith bot hosting site at affordable price',
+              text: 'Advert: Prince bot hosting site at affordable price',
               url: 'https://host.princetechn.com',
               copy_code: 'host.princetechn.com',
               expiration_time: Date.now() + (24 * 60 * 60 * 1000) // Ends tomorrow
@@ -296,7 +296,7 @@ keith({
   });
 
   try {
-    const imgUrl = botPic || 'https://files.catbox.moe/placeholder.jpg';
+    const imgUrl = botPic || 'https://u.pone.rs/ugtjhpoy.jpeg';
     const rawBuf = (await axios.get(imgUrl, { responseType: 'arraybuffer', timeout: 60000 })).data;
 
     const resized = await sharp(Buffer.from(rawBuf))
@@ -314,7 +314,7 @@ keith({
         endCardTiles: [],
         text: menuText.trim(),
         matchedText: "https://host.princetechn.com",
-        description: `Powered by ${botname || 'Keith'}`,
+        description: `Powered by ${botname || 'prince'}`,
         title: botname || 'Menu',
         previewType: 0,
         jpegThumbnail: media.imageMessage.jpegThumbnail,
