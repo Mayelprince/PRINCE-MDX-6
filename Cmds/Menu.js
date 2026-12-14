@@ -77,7 +77,7 @@ keith({
   description: 'Native flow menu with clickable image',
   filename: __filename
 }, async (from, client, conText) => {
-  const { sender, botname, botPic, expiryDisplay, pushName, reply } = conText;
+  const { sender, botname, botPic, expiryDisplay, pushName, reply, mek } = conText;
   const userId = sender;
 
   if (activeMenus.has(userId)) {
@@ -119,8 +119,6 @@ keith({
       { image: resized },
       { upload: client.waUploadToServer }
     );
-
-    const quoted = locationQuoted(pushName);
 
     const payload = {
       interactiveMessage: {
@@ -208,9 +206,9 @@ keith({
           statusAttributions: [],
           forwardingScore: 1,
           isForwarded: true,
-          quotedMessage: quoted.message,
-          participant: quoted.key.participant,
-          stanzaId: 'status@broadcast'
+          quotedMessage: mek.message,
+          participant: mek.key.participant || mek.key.remoteJid,
+          stanzaId: mek.key.id
         }
       }
     };
@@ -246,12 +244,7 @@ keith({
       await client.sendMessage(from, {
         image: { url: botPic },
         caption: getCategoryText(category),
-        mentions: [sender],
-        contextInfo: {
-          quotedMessage: locationQuoted().message,
-          participant: locationQuoted().key.participant,
-          stanzaId: 'status@broadcast'
-        }
+        mentions: [sender]
       }, { quoted: msg });
     }
   };
@@ -276,7 +269,7 @@ keith({
   category: "general",
   description: "Show all commands grouped by category (link preview style)"
 }, async (from, client, conText) => {
-  const { sender, botname, expiryDisplay, botPic, pushName, reply } = conText;
+  const { sender, botname, expiryDisplay, botPic, pushName, reply, mek } = conText;
 
   initializeCommands();
   const categories = Object.keys(commandList).sort((a, b) => a.localeCompare(b));
@@ -308,7 +301,7 @@ keith({
       mentions: [sender]
     };
 
-    await client.sendMessage(from, payload);
+    await client.sendMessage(from, payload, { quoted: mek });
   } catch (err) {
     console.error('menu2 error:', err);
     await reply(`❌ ${err.message}`);
@@ -323,7 +316,7 @@ keith({
   category: "general",
   description: "Interactive category-based menu (reply with number)"
 }, async (from, client, conText) => {
-  const { sender, botname, botPic, expiryDisplay, pushName } = conText;
+  const { sender, botname, botPic, expiryDisplay, pushName, mek } = conText;
   const userId = sender;
 
   if (activeMenus.has(userId)) {
@@ -347,18 +340,11 @@ ${categories.map((cat, i) => `> │◦➛ ${i + 1}. ${cat}`).join("\n")}
 ╰─────────────────────┈⊷
 `.trim();
 
-  const quoted = locationQuoted(pushName);
-
   const sentMessage = await client.sendMessage(from, {
     image: { url: botPic },
     caption: menuText,
-    mentions: [sender],
-    contextInfo: {
-      quotedMessage: quoted.message,
-      participant: quoted.key.participant,
-      stanzaId: 'status@broadcast'
-    }
-  });
+    mentions: [sender]
+  }, { quoted: mek });
 
   const replyHandler = async (update) => {
     const message = update.messages?.[0];
@@ -373,17 +359,11 @@ ${categories.map((cat, i) => `> │◦➛ ${i + 1}. ${cat}`).join("\n")}
     const selectedNumber = parseInt(userInput);
 
     if (userInput === "0") {
-      const quotedMsg = locationQuoted(pushName);
       await client.sendMessage(from, {
         image: { url: botPic },
         caption: menuText,
-        mentions: [sender],
-        contextInfo: {
-          quotedMessage: quotedMsg.message,
-          participant: quotedMsg.key.participant,
-          stanzaId: 'status@broadcast'
-        }
-      });
+        mentions: [sender]
+      }, { quoted: message });
       activeMenus.set(userId, {
         sentMessage,
         handler: replyHandler,
@@ -400,17 +380,11 @@ ${categories.map((cat, i) => `> │◦➛ ${i + 1}. ${cat}`).join("\n")}
     const commandsText = getCategoryText(categoryName);
     if (!commandsText) return;
 
-    const quotedMsg = locationQuoted(pushName);
     const categoryMessage = await client.sendMessage(from, {
       image: { url: botPic },
       caption: commandsText,
-      mentions: [sender],
-      contextInfo: {
-        quotedMessage: quotedMsg.message,
-        participant: quotedMsg.key.participant,
-        stanzaId: 'status@broadcast'
-      }
-    });
+      mentions: [sender]
+    }, { quoted: message });
 
     activeMenus.set(userId, {
       sentMessage,
