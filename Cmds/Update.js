@@ -71,7 +71,7 @@ async function syncFiles(source, target) {
 keith({
   pattern: "update",
   aliases: ["upgrade", "sync"],
-  description: "Update KEITH-MD from remote repository",
+  description: "Update  from remote repository",
   category: "System",
   filename: __filename,
   reaction: "🔄"
