@@ -302,38 +302,13 @@ keith({
       .jpeg({ quality: 90 })
       .toBuffer();
 
-    const media = await prepareWAMessageMedia(
-      { image: resized },
-      { upload: client.waUploadToServer }
-    );
-
     const payload = {
-      extendedTextMessage: {
-        endCardTiles: [],
-        text: menuText.trim(),
-        description: `Powered by ${botname || 'prince'}`,
-        title: botname || 'Menu',
-        previewType: 0,
-        jpegThumbnail: media.imageMessage.jpegThumbnail,
-        thumbnailDirectPath: media.imageMessage.directPath,
-        thumbnailSha256: media.imageMessage.fileSha256,
-        thumbnailEncSha256: media.imageMessage.fileEncSha256,
-        mediaKey: media.imageMessage.mediaKey,
-        mediaKeyTimestamp: media.imageMessage.mediaKeyTimestamp,
-        thumbnailHeight: 1308,
-        thumbnailWidth: 736,
-        inviteLinkGroupTypeV2: 0,
-        contextInfo: {
-          mentionedJid: [sender],
-          groupMentions: [],
-          statusAttributions: [],
-          forwardingScore: 1,
-          isForwarded: true
-        }
-      }
+      image: resized,
+      caption: menuText.trim(),
+      mentions: [sender]
     };
 
-    await client.relayMessage(from, payload, {});
+    await client.sendMessage(from, payload);
   } catch (err) {
     console.error('menu2 error:', err);
     await reply(`❌ ${err.message}`);
