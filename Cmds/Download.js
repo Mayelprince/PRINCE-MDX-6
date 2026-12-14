@@ -14,7 +14,7 @@ keith({
   category: "Downloader",
   description: "Download audio from SoundCloud"
 }, async (from, client, conText) => {
-  const { q, api, reply, contactMessage } = conText;
+  const { q, api, reply, mek } = conText;
 
   if (!q) return reply("❌ Please provide a song name or SoundCloud link.");
 
@@ -65,7 +65,7 @@ keith({
       mimetype: "audio/mpeg",
       fileName: fileName,
       ptt: false
-    }, { quoted: contactMessage });
+    }, { quoted: mek });
 
   } catch (error) {
     console.error("Error during download process:", error);
@@ -82,7 +82,7 @@ keith({
   aliases: ["applemusic", "amsong"],
   category: "Downloader",
 }, async (from, client, conText) => {
-  const { q, api, reply, contactMessage } = conText;
+  const { q, api, reply, mek } = conText;
 
   if (!q) return reply("❌ Please provide a song name or Apple Music link.");
 
@@ -130,7 +130,7 @@ keith({
       mimetype: "audio/mpeg",
       fileName: fileName,
       ptt: false
-    }, { quoted: contactMessage });
+    }, { quoted: mek });
 
   } catch (error) {
     console.error("Error during download process:", error);
@@ -156,7 +156,7 @@ keith({
   description: "Download Video from Youtube"
 },
 async (from, client, conText) => {
-   const { q, mek, api, contactMessage} = conText;
+   const { q, mek, api } = conText;
 
   if (!q) return;
 
@@ -189,13 +189,13 @@ async (from, client, conText) => {
       audio: { url: downloadUrl },
       mimetype: "audio/mpeg",
       fileName
-    }, { quoted: contactMessage });
+    }, { quoted: mek });
 
     await client.sendMessage(from, {
       document: { url: downloadUrl },
       mimetype: "audio/mpeg",
       fileName
-    }, { quoted: contactMessage });
+    }, { quoted: mek });
 
   } catch (error) {
     console.error("Error during download process:", error);
@@ -221,7 +221,7 @@ keith({
   description: "Download Video from Youtube"
 },
 async (from, client, conText) => {
-  const { q, mek, api, contactMessage } = conText;
+  const { q, mek, api } = conText;
 
   if (!q) return;
 
@@ -254,13 +254,13 @@ async (from, client, conText) => {
       video: { url: downloadUrl },
       mimetype: "video/mp4",
       fileName
-    }, { quoted: contactMessage });
+    }, { quoted: mek });
 
     await client.sendMessage(from, {
       document: { url: downloadUrl },
       mimetype: "video/mp4",
       fileName
-    }, { quoted: contactMessage });
+    }, { quoted: mek });
 
   } catch (error) {
     console.error("Error during download process:", error);
