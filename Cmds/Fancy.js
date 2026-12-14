@@ -245,8 +245,7 @@ async (from, client, conText) => {
       if (isNaN(num) || num < 1 || num > data.styles.length) {
         return client.sendMessage(chatId, {
           text: `❌ Invalid style number. Reply with a number between 1 and ${data.styles.length}.`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       try {
@@ -259,8 +258,7 @@ async (from, client, conText) => {
         if (!styled) {
           return client.sendMessage(chatId, {
             text: "❌ Failed to generate fancy text.",
-            quoted: msg
-          });
+          }, { quoted: msg });
         }
 
         await client.sendMessage(chatId, { text: styled }, { quoted: msg });
@@ -268,8 +266,7 @@ async (from, client, conText) => {
         console.error("Fancy error:", err);
         await client.sendMessage(chatId, {
           text: `❌ Error generating fancy text: ${err.message}`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
     });
 

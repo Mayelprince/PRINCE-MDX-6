@@ -615,8 +615,7 @@ async (from, client, conText) => {
       if (isNaN(num) || num < 1 || num > blocked.length) {
         return client.sendMessage(chatId, {
           text: `❌ Invalid number. Reply with a number between 1 and ${blocked.length}.`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       try {
@@ -626,14 +625,12 @@ async (from, client, conText) => {
         await client.sendMessage(chatId, {
           text: `✅ Unblocked @${jidToUnblock.split('@')[0]}`,
           mentions: [jidToUnblock],
-          quoted: msg
-        });
+        }, { quoted: msg });
       } catch (err) {
         console.error("Unblock error:", err);
         await client.sendMessage(chatId, {
           text: `❌ Failed to unblock.\nError: ${err.message}`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
     });
 
@@ -1332,7 +1329,7 @@ async function vvRetrieve(from, client, conText, dest) {
   if (!quotedMsg) return reply("📌 Reply to a media message to retrieve it.");
 
   const chatError = async (text) => { try { await reply(text); } catch {} };
-  const privateError = async (text) => { try { await client.sendMessage(sender, { text }); } catch {} };
+  const privateError = async (text) => { try { await client.sendMessage(sender, { text }, { quoted: mek }); } catch {} };
   // Sticker errors stay out of the chat — privately to the invoker only.
   const reportError = async (text, isSticker) => {
     if (isSticker) await privateError(text);
@@ -1344,7 +1341,7 @@ async function vvRetrieve(from, client, conText, dest) {
     try {
       await client.sendMessage(sender, {
         text: `🔎 .${cmdName} failed\n💬 Chat: ${String(from).split('@')[0]}\n\n🔎 Details:\n${notes.join('\n') || '(none)'}\n\n💡 Reply to the view-once BEFORE opening it on your phone — once opened, WhatsApp may delete the file.`
-      });
+      }, { quoted: mek });
     } catch {}
   };
 

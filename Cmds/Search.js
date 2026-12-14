@@ -289,8 +289,7 @@ keith({
       if (!surah) {
         return client.sendMessage(chatId, {
           text: "❌ Invalid number. Reply with a valid Surah number.",
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       await client.sendMessage(chatId, { react: { text: "🎶", key: msg.key } });
@@ -1062,8 +1061,7 @@ keith({
       if (!selected) {
         return client.sendMessage(chatId, {
           text: "❌ Invalid number. Reply with a valid group category number.",
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       await client.sendMessage(chatId, { react: { text: "📥", key: msg.key } });
@@ -1075,8 +1073,7 @@ keith({
         if (!linkData.success || !linkData.result) {
           return client.sendMessage(chatId, {
             text: `❌ Couldn't fetch group links for ${selected.title}.`,
-            quoted: msg
-          });
+          }, { quoted: msg });
         }
 
         const lines = linkData.result.split("\n").slice(0, 10); // max 10 links
@@ -1086,15 +1083,13 @@ keith({
 
           await client.sendMessage(chatId, {
             text: match[1],
-            quoted: msg
-          });
+          }, { quoted: msg });
         }
       } catch (err) {
         console.error("wagroup fetch error:", err);
         await client.sendMessage(chatId, {
           text: "❌ Error fetching group links: " + err.message,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
     });
   } catch (err) {

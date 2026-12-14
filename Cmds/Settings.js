@@ -1741,8 +1741,7 @@ keith({
       if (isNaN(index) || index < 1 || index > notes.length) {
         return client.sendMessage(chatId, {
           text: `❌ Invalid number. Please reply with a number between 1 and ${notes.length}.`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       await client.sendMessage(chatId, { react: { text: "📝", key: msg.key } });
@@ -1752,8 +1751,7 @@ keith({
         if (!note) {
           return client.sendMessage(chatId, {
             text: `❌ Note #${index} not found.`,
-            quoted: msg
-          });
+          }, { quoted: msg });
         }
 
         // ✅ Only return the plain note content
@@ -1762,8 +1760,7 @@ keith({
         console.error("Error fetching note:", err);
         await client.sendMessage(chatId, {
           text: `❌ Error fetching note #${index}: ${err.message}`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
     });
   } catch (err) {

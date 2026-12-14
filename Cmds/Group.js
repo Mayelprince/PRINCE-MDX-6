@@ -2069,7 +2069,7 @@ keith({
   description: "Get the current group's JID (unique ID)",
   filename: __filename
 }, async (from, client, conText) => {
-  const { reply, isGroup } = conText;
+  const { reply, isGroup, mek } = conText;
 
   try {
     if (!isGroup) {
@@ -2080,7 +2080,7 @@ keith({
     const groupId = metadata.id;
 
 
-    await client.sendMessage(from, { text: groupId });
+    await client.sendMessage(from, { text: groupId }, { quoted: mek });
   } catch (err) {
     console.error("groupjid error:", err);
     reply("❌ Failed to fetch group JID. Try again.");
@@ -2196,7 +2196,7 @@ keith({
   description: "Show group or user profile info"
 },
 async (from, client, conText) => {
-  const { reply, isGroup, quoted, sender } = conText;
+  const { reply, isGroup, quoted, sender, mek } = conText;
 
   try {
     let profileInfo;
@@ -2253,7 +2253,7 @@ async (from, client, conText) => {
       };
     }
 
-    await client.sendMessage(from, profileInfo);
+    await client.sendMessage(from, profileInfo, { quoted: mek });
 
   } catch (err) {
     console.error('gpp error:', err);
@@ -2270,7 +2270,7 @@ keith({
   description: "Mention all group members with numbered list"
 },
 async (from, client, conText) => {
-  const { reply, q, isGroup, isBotAdmin, isSuperUser } = conText;
+  const { reply, q, isGroup, isBotAdmin, isSuperUser, mek } = conText;
   if (!isSuperUser) return reply("❌ Owner Only Command!");
   if (!isGroup) return reply("This command only works in groups!");
 
@@ -2281,7 +2281,7 @@ async (from, client, conText) => {
   await client.sendMessage(from, {
     text: `${q ? q + '\n\n' : ''}${tags}`,
     mentions: members
-  });
+  }, { quoted: mek });
 });
 
 //========================================================================================================================
@@ -2652,7 +2652,7 @@ keith({
   description: "Create a poll in the group"
 },
 async (from, client, conText) => {
-  const { q, reply, isGroup } = conText;
+  const { q, reply, isGroup, mek } = conText;
 
   if (!isGroup) return reply("Polls can only be created in groups.");
   if (!q || !q.includes('|')) return reply("Use format: .poll Question | Option 1 | Option 2");
@@ -2671,7 +2671,7 @@ async (from, client, conText) => {
         selectableCount: 1,
         toAnnouncementGroup: false
       }
-    });
+    }, { quoted: mek });
   } catch (err) {
     console.error("Poll Error:", err);
     reply(`❌ Failed to send poll: ${err.message}`);
@@ -2690,7 +2690,7 @@ async (from, client, conText) => {
   const { reply, isAdmin, isGroup, isBotAdmin, isSuperUser, mek, sender } = conText;
 
   if (!isSuperUser) return reply("❌ Owner Only Command!");
-  if (!isGroup) return client.sendMessage(from, { text: "Groups Only Command only" });
+  if (!isGroup) return client.sendMessage(from, { text: "Groups Only Command only" }, { quoted: mek });
 
 
 
@@ -2723,7 +2723,7 @@ async (from, client, conText) => {
   const { reply, isAdmin, isGroup, isBotAdmin, isSuperUser, mek, sender } = conText;
 
   if (!isSuperUser) return reply("❌ Owner Only Command!");
-  if (!isGroup) return client.sendMessage(from, { text: "Groups Only Command only" });
+  if (!isGroup) return client.sendMessage(from, { text: "Groups Only Command only" }, { quoted: mek });
 
 
 

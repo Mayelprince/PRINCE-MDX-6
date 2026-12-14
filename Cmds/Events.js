@@ -55,8 +55,7 @@ keith({
     if (!selected) {
       return client.sendMessage(chatId, {
         text: "❌ Invalid league number. Reply with a number between 1 and 8.",
-        quoted: msg
-      });
+      }, { quoted: msg });
     }
 
     try {
@@ -68,8 +67,7 @@ keith({
       if (!data.status || !Array.isArray(data.result?.standings)) {
         return client.sendMessage(chatId, {
           text: `❌ Failed to fetch ${selected.name} standings.`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       // Prepare table data - CONVERT ALL VALUES TO STRINGS
@@ -100,8 +98,7 @@ keith({
       console.error("standings error:", err);
       await client.sendMessage(chatId, {
         text: `❌ Error fetching ${selected.name} standings: ${err.message}`,
-        quoted: msg
-      });
+      }, { quoted: msg });
     }
   });
 });
@@ -160,8 +157,7 @@ keith({
     if (!selected) {
       return client.sendMessage(chatId, {
         text: "❌ Invalid league number. Reply with a number between 1 and 8.",
-        quoted: msg
-      });
+      }, { quoted: msg });
     }
 
     try {
@@ -173,8 +169,7 @@ keith({
       if (!data.status || !Array.isArray(data.result?.topScorers)) {
         return client.sendMessage(chatId, {
           text: `❌ Failed to fetch ${selected.name} scorers.`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       const scorers = data.result.topScorers;
@@ -204,8 +199,7 @@ keith({
       console.error("topscorers error:", err);
       await client.sendMessage(chatId, {
         text: `❌ Error fetching ${selected.name} scorers: ${err.message}`,
-        quoted: msg
-      });
+      }, { quoted: msg });
     }
   });
 });
@@ -264,8 +258,7 @@ keith({
     if (!selected) {
       return client.sendMessage(chatId, {
         text: "❌ Invalid league number. Reply with a number between 1 and 8.",
-        quoted: msg
-      });
+      }, { quoted: msg });
     }
 
     try {
@@ -277,8 +270,7 @@ keith({
       if (!data.status || !Array.isArray(data.result?.upcomingMatches)) {
         return client.sendMessage(chatId, {
           text: `❌ Failed to fetch ${selected.name} fixtures.`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       const matches = data.result.upcomingMatches;
@@ -307,8 +299,7 @@ keith({
       console.error("upcomingmatches error:", err);
       await client.sendMessage(chatId, {
         text: `❌ Error fetching ${selected.name} schedule: ${err.message}`,
-        quoted: msg
-      });
+      }, { quoted: msg });
     }
   });
 });
@@ -360,8 +351,7 @@ keith({
     if (!optionMap[choice]) {
       return client.sendMessage(chatId, {
         text: "❌ Invalid option. Reply with 1, 2, or 3.",
-        quoted: msg
-      });
+      }, { quoted: msg });
     }
 
     const selected = optionMap[choice];
@@ -376,8 +366,7 @@ keith({
       if (!data.status || !data.result || !data.result.games) {
         return client.sendMessage(chatId, {
           text: `❌ No match data available at the moment.`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       const games = Object.values(data.result.games);
@@ -431,8 +420,7 @@ keith({
       if (filteredGames.length === 0) {
         return client.sendMessage(chatId, {
           text: `⚽ *${selected.name} Matches*\n\nNo ${selected.name.toLowerCase()} matches found at the moment.`,
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       // Group by date
@@ -492,8 +480,7 @@ keith({
       console.error("livescore error:", err);
       await client.sendMessage(chatId, {
         text: `❌ Error fetching ${selected.name} matches: ${err.message}`,
-        quoted: msg
-      });
+      }, { quoted: msg });
     }
   });
 });

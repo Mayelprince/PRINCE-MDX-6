@@ -81,7 +81,7 @@ keith({
   if (!isSuperUser) return reply("❌ Owner-only command");
 
   // Send initial message and get its key
-  const sent = await client.sendMessage(from, { text: "🔍 Checking for updates..." });
+  const sent = await client.sendMessage(from, { text: "🔍 Checking for updates..." }, { quoted: mek });
   const statusKey = sent.key;
 
   try {

@@ -256,8 +256,7 @@ keith({
       if (!selected) {
         return client.sendMessage(chatId, {
           text: "❌ Invalid number. Reply with a valid source number.",
-          quoted: msg
-        });
+        }, { quoted: msg });
       }
 
       await client.sendMessage(chatId, { react: { text: "📖", key: msg.key } });
@@ -271,8 +270,7 @@ keith({
           if (!verseData.status || !verseData.result?.verses) {
             return client.sendMessage(chatId, {
               text: `❌ Couldn't fetch verse: ${selected.text}`,
-              quoted: msg
-            });
+            }, { quoted: msg });
           }
 
           const verses = verseData.result.verses.map(v =>
@@ -284,8 +282,7 @@ keith({
           console.error("Verse fetch error:", err);
           await client.sendMessage(chatId, {
             text: "❌ Error fetching verse text.",
-            quoted: msg
-          });
+          }, { quoted: msg });
         }
       } else if (selected.type === "article") {
         await client.sendMessage(chatId, {
