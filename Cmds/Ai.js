@@ -8,7 +8,7 @@ const https = require('https');
 
 
 const aiModels = [
-  "mistral", "wormgpt", "claudeai", "bard", "perplexity", "venice", "keithai"
+  "mistral", "wormgpt", "claudeai", "bard", "perplexity", "venice", "princeai"
 ];
 
 for (const pattern of aiModels) {
