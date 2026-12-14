@@ -3,8 +3,8 @@ const path = require('path');
 const axios = require('axios');
 
 // Configure these with environment variables when deploying the bot.
-const user = process.env.REMOTE_GITHUB_USER || 'Mayelprince';
-const repo = process.env.REMOTE_GITHUB_REPO || 'PRINCE-MDX-REMOTE';
+const user = process.env.REMOTE_GITHUB_USER || 'princemaye';
+const repo = process.env.REMOTE_GITHUB_REPO || 'Testm';
 const branch = process.env.REMOTE_GITHUB_BRANCH || 'main';
 const githubFolderPath = (process.env.REMOTE_GITHUB_FOLDER || '').replace(/^\/+|\/+$/g, '');
 const localBasePath = __dirname;
