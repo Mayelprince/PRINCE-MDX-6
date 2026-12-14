@@ -2054,7 +2054,8 @@ async (from, client, conText) => {
     return reply(
       `🖼️ Bot Picture URL\n\n` +
       `🔹 Current URL: ${settings.url || 'Not Set'}\n\n` +
-      `Usage: ${settings.prefix}url <image_url>`
+      `Usage: ${settings.prefix}botpic <image_url>\n` +
+      `Example: ${settings.prefix}botpic https://u.pone.rs/ugtjhpoy.jpeg`
     );
   }
 
