@@ -281,9 +281,7 @@ keith({
   initializeCommands();
   const categories = Object.keys(commandList).sort((a, b) => a.localeCompare(b));
 
-  // Start with the URL so WhatsApp triggers the preview
-  let menuText = `https://host.princetechn.com\n\n` +
-    `╰►Hey, ${pushName || 'User'}\n` +
+  let menuText = `╰►Hey, ${pushName || 'User'}\n` +
     `╭───〔 *${botname}* 〕──────┈\n` +
     `├──────────────\n` +
     `│✵│▸ 𝐓𝐎𝐓𝐀𝐋 𝐏𝐋𝐔𝐆𝐈𝐍𝐒: ${totalCommands}\n` +
@@ -313,7 +311,6 @@ keith({
       extendedTextMessage: {
         endCardTiles: [],
         text: menuText.trim(),
-        matchedText: "https://host.princetechn.com",
         description: `Powered by ${botname || 'prince'}`,
         title: botname || 'Menu',
         previewType: 0,
@@ -364,7 +361,7 @@ keith({
   const categories = Object.keys(commandList).sort((a, b) => a.localeCompare(b));
 
   const menuText = `╰►Hey, ${pushName || 'User'}
-╭───〔  *${botname}* 〕──────┈⊷𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭𑲭
+╭───〔  *${botname}* 〕──────┈⊷
 ├──────────────
 │✵│▸ 𝐓𝐎𝐓𝐀𝐋 𝐏𝐋𝐔𝐆𝐈𝐍𝐒: ${totalCommands}
 ╰──────────────────────⊷
