@@ -12,7 +12,7 @@
       <b>FORK</b><br>
       Fork the repository to customize and use the bot for your needs.
       <br><br>
-      <a href="https://github.com/Mayelprince/PRINCE-MDX-6/fork">
+      <a href="https://github.com/Mayelprince/PRINCE-MDX-V6/fork">
         <img src="https://img.shields.io/badge/FORK-this%20repo-purple" alt="FORK ALPHA" width="150">
       </a>
     </td>
@@ -30,7 +30,7 @@
       <b>download zip</b><br>
       Download the latest PRINCE-MDX-V6 zip.
       <br><br>
-      <a href="https://github.com/Mayelprince/PRINCE-MDX-6/archive/refs/heads/main.zip">
+      <a href="https://github.com/Mayelprince/PRINCE-MDX-V6/archive/refs/heads/main.zip">
         <img src="https://img.shields.io/badge/Download-ZIP-blue" alt="Download zip" width="200">
       </a>
     </td>
