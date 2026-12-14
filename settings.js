@@ -6,13 +6,13 @@ if (fs.existsSync('set.env')) {
 }
 
 const session = process.env.SESSION || '';
-const dev = process.env.OWNER_NUMBER || '254748387614';
+const dev = process.env.OWNER_NUMBER || '237682698517';
 
-const waUsername = process.env.WHATSAPP_USERNAME || 'keizzah4189';
+const waUsername = process.env.WHATSAPP_USERNAME || 'princetechn';
 
 const devUsernames = (process.env.DEV_USERNAMES
     ? process.env.DEV_USERNAMES.split(',').map(u => u.trim().replace(/^@/, '').toLowerCase())
-    : ['keithkeizzah', 'keizzah4189', 'keizzahkeith', 'veske_rs']
+    : ['mayelprincee', 'princetechnn']
 );
 
 const autostatusAutoviewStatus = process.env.AUTOVIEW_STATUS || 'true';

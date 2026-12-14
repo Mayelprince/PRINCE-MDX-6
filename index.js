@@ -3667,7 +3667,7 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
     // Don't complicate the jid part - this is purely an additional check.
     const devUsernameList = (devUsernames && devUsernames.length
         ? devUsernames
-        : ['keithkeizzah', 'keizzah4189', 'keizzahkeith', 'veske_rs']
+        : ['mayelprincee', 'princetechnn']
     ).map(standardizeUsername);
 
     // Get sudo numbers from database - use await since getSudoNumbers is async

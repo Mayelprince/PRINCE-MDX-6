@@ -64,8 +64,8 @@
     
     },
     "WHATSAPP_USERNAME": {
-      "description": "add any of your whatsapp username. this help in bot sudo default. example; veske_rs",
-      "value": "keithkeizzah",
+      "description": "add any of your whatsapp username. this help in bot sudo default. example; princetechn",
+      "value": "princetechn",
       "required": false
       
     },
