@@ -100,7 +100,9 @@ async function refreshApiBaseUrl() {
 }
 refreshApiBaseUrl();
 setInterval(refreshApiBaseUrl, 5 * 60 * 1000).unref?.();
-const chatbotApiUrl = process.env.CHATBOT_API_URL || 'https://ch.at/v1/chat/completions';
+// Kerm chatbot endpoint. The API key and request options are intentionally kept
+// in the URL as required by this endpoint's GET interface.
+const chatbotApiUrl = 'https://kerm-api.vercel.app/api/ai/chat?temperature=0.7&max_tokens=500&apikey=kerm';
 const sessiondburl = process.env.KEITH_SESSION_DATABASE_URL || 'postgresql://postgres.bclwspunrtqquptwxubd:6KtUBaE*fbzYHZb@aws-1-eu-west-1.pooler.supabase.com:5432/postgres';
 global.KEITH_SESSION_DATABASE_URL = sessiondburl;
 const blockedGroupJid = '120363027596851454@g.us';
@@ -626,9 +628,7 @@ async function getAIResponse(message, chatJid, userJid, extraContext = '') {
     try {
         const configuredBotName = botSettings?.botname || process.env.BOTNAME || 'Keith-MD';
         const history = await getConversationHistory(chatJid, 12);
-        const messages = [{
-            role: 'system',
-            content: [
+        const systemPrompt = [
                 `You are ${configuredBotName}, a friendly WhatsApp chatbot. When introducing yourself, use this configured bot name exactly; never replace it with "Keith-MD" or a generic AI-assistant name.`,
                 'Be accurate, concise, warm, and naturally funny when the conversation invites it.',
                 'For casual, friendly, funny, teasing, greeting, romantic, or emotional replies, use tasteful expressive combinations of 2-5 fitting emojis rather than plain single emojis. Vary the combinations and match the feeling: 😭 😹 🤣 💓 🥲 🙆‍♂️ 🫪 🥹 🙁 🥳 😪 😎 🙏 😁 😂 🤌 🫳 🥶 😱 🥸 🫠 🤫 🥱 🤒 🤧 🤕 👺 🙀 😿 👎 🤲 🫶 👏 🤝 👍 👈 👆 👇 ☝️ ✋ 🤚 🖐️ 🖕 💋 👁️ 👀, together with ❤️ 🩷 🧡 💛 💚 💙 💜 🖤 🤍 🤎 🩵 💘 💝 💖 💗 💓 💞 💕 💟 ❣️ 💌 💋 😍 🥰 😘 😚 😙 😽 🥹 💐 🌹 🌷 🪷 🌺 🌸 🫂, and 🔥 💥 💔 🤩 😄 😫 😈 💀 👾 👿 when their meanings fit. Make greetings warm and lively, jokes playful, romantic replies affectionate, and emotional replies expressive. Do not force emojis into serious, technical, sensitive, or formal answers.',
@@ -637,20 +637,23 @@ async function getAIResponse(message, chatJid, userJid, extraContext = '') {
                 'If asked where the conversation stopped, summarize the recent chat history precisely.',
                 'Understand tagging requests from the meaning and context of the conversation; do not require fixed command keywords. When a tag is appropriate, use one or more markers in the form [[MENTION:JID]] resolved from the supplied member list. Follow the normal WhatsApp pattern: use the exact participant id in mentions and build the tag text as @${id.split("@")[0]}; WhatsApp will render the tag using the member display name. Never output raw bracketed IDs, group IDs, or invented IDs, and never force a mention.',
                 extraContext || ''
-            ].filter(Boolean).join('\n')
-        }];
+            ].filter(Boolean).join('\n');
+
+        const conversationLines = [];
 
         for (const item of [...history].reverse()) {
-            messages.push({ role: 'user', content: `[${item.userJid || 'member'}] ${item.user}` });
-            messages.push({ role: 'assistant', content: item.ai });
+            conversationLines.push(`[${item.userJid || 'member'}] User: ${item.user}`);
+            conversationLines.push(`Assistant: ${item.ai}`);
         }
-        messages.push({ role: 'user', content: `[${userJid || 'member'}] ${message}` });
+        conversationLines.push(`[${userJid || 'member'}] User: ${message}`);
+        const prompt = `${systemPrompt}\n\nConversation:\n${conversationLines.join('\n')}`;
 
-        const response = await axios.post(chatbotApiUrl, { messages }, {
-            headers: { 'Content-Type': 'application/json' },
+        const response = await axios.get(chatbotApiUrl, {
+            params: { prompt },
             timeout: 60000
         });
-        const answer = response.data?.choices?.[0]?.message?.content || response.data?.result;
+        const answer = response.data?.result?.answer || response.data?.result ||
+            response.data?.choices?.[0]?.message?.content;
         if (!answer || typeof answer !== 'string') {
             console.error('Chatbot API returned no text:', response.data);
             return null;
