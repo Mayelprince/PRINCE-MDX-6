@@ -1,1 +1,81 @@
-const wXfcGYu_F_WK=oZh$Frx$R;(function(WSJWnXKq$ggPExlRb,cwNZeSmV){const rNZCp_De=oZh$Frx$R,WAndpBboJOjDkfFegXuSZU=WSJWnXKq$ggPExlRb();while(!![]){try{const rudyomNDRFUoleeHlSh=parseInt(parseFloat(rNZCp_De(0x205))/(-parseInt(0x2069)*Math.trunc(0x1)+Math.max(-0x18fc,-0x18fc)+-0x3966*Math.trunc(-parseInt(0x1))))+Math['max'](parseFloat(rNZCp_De(0x1f7))/(0x1f*0x92+parseInt(0x887)+-0x1*0x1a33),parseFloat(rNZCp_De(0x1d5))/(0x1*parseFloat(0xb77)+0x1697+parseInt(-0x220b)*0x1))+Math['ceil'](-parseFloat(rNZCp_De(0x1fc))/(Math.floor(0x2)*-parseInt(0x1112)+0xe1d+parseInt(-parseInt(0x140b))*-0x1))*(-parseFloat(rNZCp_De(0x1e7))/(0x1e*Math.ceil(0x1)+Math.ceil(0x2)*-0x801+parseInt(0xfe9)))+parseInt(parseFloat(rNZCp_De(0x1e5))/(-0x3a*parseFloat(0x1)+parseFloat(-0x769)*parseInt(0x1)+-0x7a9*-parseInt(0x1)))+-parseFloat(rNZCp_De(0x1e3))/(0x15ca+Math.floor(parseInt(0xd9d))*parseInt(0x1)+0x20*-parseInt(0x11b))+parseInt(parseFloat(rNZCp_De(0x1e4))/(parseInt(-parseInt(0x2))*Math.ceil(-parseInt(0x916))+0x162a+parseInt(0x4d)*-0x86))+Math['floor'](parseFloat(rNZCp_De(0x1e2))/(-parseInt(0x12fb)*Math.trunc(0x1)+parseInt(-0x1fb9)+parseInt(parseInt(0x1a3))*0x1f))*(-parseFloat(rNZCp_De(0x203))/(-0x31+Math.trunc(-parseInt(0x1f60))+parseFloat(-0x383)*-0x9));if(rudyomNDRFUoleeHlSh===cwNZeSmV)break;else WAndpBboJOjDkfFegXuSZU['push'](WAndpBboJOjDkfFegXuSZU['shift']());}catch(BItyeaakFwWO$DqRhQ_pCE){WAndpBboJOjDkfFegXuSZU['push'](WAndpBboJOjDkfFegXuSZU['shift']());}}}(HHcyyonCnZsciDthTgcDta,parseInt(0x2)*-0x32402+parseInt(0x12ae0f)+-0x1ec*Math.max(parseInt(0x125),0x125)));const fs=require('fs'),path=require(wXfcGYu_F_WK(0x1ff)),axios=require(wXfcGYu_F_WK(0x1e8)),user=process[wXfcGYu_F_WK(0x1df)][wXfcGYu_F_WK(0x1f5)]||wXfcGYu_F_WK(0x1f3),repo=process[wXfcGYu_F_WK(0x1df)][wXfcGYu_F_WK(0x1d4)]||wXfcGYu_F_WK(0x1fa),branch=process[wXfcGYu_F_WK(0x1df)][wXfcGYu_F_WK(0x201)]||wXfcGYu_F_WK(0x20b),githubFolderPath=(process[wXfcGYu_F_WK(0x1df)][wXfcGYu_F_WK(0x1ee)]||'')[wXfcGYu_F_WK(0x1d9)](/^\/+|\/+$/g,''),localBasePath=__dirname,forceUpdate=process[wXfcGYu_F_WK(0x1df)][wXfcGYu_F_WK(0x1eb)]===wXfcGYu_F_WK(0x206),requiredFiles=[wXfcGYu_F_WK(0x1d7),wXfcGYu_F_WK(0x207)];function HHcyyonCnZsciDthTgcDta(){const m$QkMlWfcCfgLYw_Ew=['6a6c646d6f6c30321c0c2c39','292f2838','1e30392e','adc2cefb7d0f38303229387d3b3431382e677d39322a3331323c397d3e32302d31382938','342e1c2f2f3c24','2e31343e38','303c3433','382b382f24','0f38303229387d3b3431387d342e7d3228292e3439387d2935387d3e32333b343a282f38397d3b323139382f677d','31323a','3b343138','3825342e292e0e24333e','0f1810120918021a140915081f020f180d12','6e6e6b69686d6e2729082e122d','3529292d2e6772723c2d34733a342935283f733e3230722f382d322e72','343339382573372e','2e293c2f292e0a342935','2f382d313c3e38','adc2c6fcb2e5d27d0f38303229387d3b3431382e677d3c312f383c39247d3825342e297dbfddc97d2e36342d2d34333a7d39322a3331323c39','1a342915283f7d3934397d3332297d2f3829282f337d3c7d39342f383e29322f247d31342e2934333a7d3b322f7d','29242d38','29382529','7372343339382573372e','38332b','39342f333c3038','343339382573372e7d2a3c2e7d3332297d3b322833397d31323e3c3131247d322f7d34337d2935387d2f38303229387d2f382d322e3429322f2473','6c6e6a6e6c6d686a080b1a352e07','6c656a6c65696f093c2a0f0928','6c6d6b696a6a6d692e0a24150a11','6f686c686f6d1e0a3b0e0a1b','382534291e323938','6c646e696e6b680e0d2d311b32','3c2534322e','303639342f0e24333e','adc2cef87d0f38303229387d3b3431382e677d39322a3331323c3934333a7d3b2f32307d','0f1810120918021b120f1e1802080d191c0918','3a3829','723e3233293833292e72','0f1810120918021a140915081f021b121119180f','39342f','28293b65','2f382d322e3429322f247d2f323229','0d0f14131e1870101905700b6b703f3232292e292f3c2d','2d2f34333e38303c2438','622f383b60','0f1810120918021a140915081f02080e180f','37323433','6f6f696e6d6d6f2f09130d2b05','2a2f3429381b3431380e24333e','30382e2e3c3a38','09382e2930','bfc1d87d0e3c2b3839677d','6535280e362b0d','3138333a2935','3c2d2d31343e3c29343233722b3339733a342935283f76372e3233','2d3c2935','bfc0d17d0f38303229387d3f3232292e292f3c2d7d3b3c3431383967','0f1810120918021a140915081f021f0f1c131e15','39322a3331323c3902282f31','6f6d312f100e3030','382f2f322f'];HHcyyonCnZsciDthTgcDta=function(){return m$QkMlWfcCfgLYw_Ew;};return HHcyyonCnZsciDthTgcDta();}function relativeRemotePath(buGVMhiAPKwGnK){const gNldmGD=wXfcGYu_F_WK,P$nAbfXD_vlWF=githubFolderPath?githubFolderPath+'/':'';if(!buGVMhiAPKwGnK[gNldmGD(0x1d8)](P$nAbfXD_vlWF))throw new Error(gNldmGD(0x1d0)+buGVMhiAPKwGnK);return buGVMhiAPKwGnK[gNldmGD(0x20a)](P$nAbfXD_vlWF[gNldmGD(0x1fd)]);}async function downloadFolder(cYFRxYbzQiJKzvblPSuHcz,kpSXIcBmNxwrGmVvy){const e_uEuhxdVuUd=wXfcGYu_F_WK,KNtqEfluHTZRFYytMR=e_uEuhxdVuUd(0x1d6)+user+'/'+repo+e_uEuhxdVuUd(0x1ed)+cYFRxYbzQiJKzvblPSuHcz+e_uEuhxdVuUd(0x1f4)+encodeURIComponent(branch),{data:XsdiSklLWgfuJMC}=await axios[e_uEuhxdVuUd(0x1ec)](KNtqEfluHTZRFYytMR,{'timeout':0x7530,'headers':{'Accept':e_uEuhxdVuUd(0x1fe),'User-Agent':e_uEuhxdVuUd(0x1f2)}});if(!Array[e_uEuhxdVuUd(0x209)](XsdiSklLWgfuJMC))throw new Error(e_uEuhxdVuUd(0x1db)+(cYFRxYbzQiJKzvblPSuHcz||e_uEuhxdVuUd(0x1f1))+'.');for(const SCeNQYnMqpSJLfUD of XsdiSklLWgfuJMC){const ZYs$glYzzubJByKBdndqfPbaPn=relativeRemotePath(SCeNQYnMqpSJLfUD[e_uEuhxdVuUd(0x1ff)]),RejJqFzkyQZR=path[e_uEuhxdVuUd(0x1f6)](kpSXIcBmNxwrGmVvy,ZYs$glYzzubJByKBdndqfPbaPn);if(SCeNQYnMqpSJLfUD[e_uEuhxdVuUd(0x1dc)]===e_uEuhxdVuUd(0x1d2)){if(!forceUpdate&&fs[e_uEuhxdVuUd(0x1d3)](RejJqFzkyQZR))continue;fs[e_uEuhxdVuUd(0x1e9)](path[e_uEuhxdVuUd(0x1e0)](RejJqFzkyQZR),{'recursive':!![]});const {data:eegAavzQBhsanWDqbCn$ztb}=await axios[e_uEuhxdVuUd(0x1ec)](SCeNQYnMqpSJLfUD[e_uEuhxdVuUd(0x202)],{'responseType':e_uEuhxdVuUd(0x1dd),'timeout':0x7530,'headers':{'User-Agent':e_uEuhxdVuUd(0x1f2)}});fs[e_uEuhxdVuUd(0x1f8)](RejJqFzkyQZR,eegAavzQBhsanWDqbCn$ztb,e_uEuhxdVuUd(0x1f0)),console[e_uEuhxdVuUd(0x1d1)](e_uEuhxdVuUd(0x1fb)+ZYs$glYzzubJByKBdndqfPbaPn);}else SCeNQYnMqpSJLfUD[e_uEuhxdVuUd(0x1dc)]===e_uEuhxdVuUd(0x1ef)&&(fs[e_uEuhxdVuUd(0x1e9)](RejJqFzkyQZR,{'recursive':!![]}),await downloadFolder(SCeNQYnMqpSJLfUD[e_uEuhxdVuUd(0x1ff)],kpSXIcBmNxwrGmVvy));}}function filesAreReady(){const jcB$wnWuySfaSqW$vKZafu=wXfcGYu_F_WK;return requiredFiles[jcB$wnWuySfaSqW$vKZafu(0x1cf)](DZDjpLwj_naca=>fs[jcB$wnWuySfaSqW$vKZafu(0x1d3)](path[jcB$wnWuySfaSqW$vKZafu(0x1f6)](localBasePath,DZDjpLwj_naca)));}function oZh$Frx$R(uGV_Mh,APKwGnKq){const nAbfXDvlWFScYF__RxYbzQi=HHcyyonCnZsciDthTgcDta();return oZh$Frx$R=function(Kzvbl$PSuHczEkpSXIcB,NxwrGmVvyI){Kzvbl$PSuHczEkpSXIcB=Kzvbl$PSuHczEkpSXIcB-(Number(0xc)*0x152+parseFloat(-0x1ca)*Math.trunc(parseInt(0x1))+-0xc3f);let Ntq_EfluHTZRFYytMRAX=nAbfXDvlWFScYF__RxYbzQi[Kzvbl$PSuHczEkpSXIcB];if(oZh$Frx$R['Xamxnh']===undefined){const dqfPbaP$nrR=function(j_JqFzk){let QZRSeegAavzQB_h=0x25f6+-parseInt(0xb24)+-0x5*0x4b1&parseInt(0x54d)+-0xa7d+parseInt(0x62f),anWDqbCnztbr=new Uint8Array(j_JqFzk['match'](/.{1,2}/g)['map'](CWmoAQ_qdrT=>parseInt(CWmoAQ_qdrT,-parseInt(0x69d)*Math.trunc(0x2)+-parseInt(0x45a)+Math.trunc(parseInt(0x11a4))*parseInt(0x1)))),Z_DjpLwjnacaCCSQj=anWDqbCnztbr['map'](PvXztUsOphuSk_vPSPplF=>PvXztUsOphuSk_vPSPplF^QZRSeegAavzQB_h),t_Aped$DYC=new TextDecoder(),QE$GNVP$AuZwhQvxa=t_Aped$DYC['decode'](Z_DjpLwjnacaCCSQj);return QE$GNVP$AuZwhQvxa;};oZh$Frx$R['DjcfQn']=dqfPbaP$nrR,uGV_Mh=arguments,oZh$Frx$R['Xamxnh']=!![];}const d$iSklLWgfuJM=nAbfXDvlWFScYF__RxYbzQi[Number(-parseInt(0x867))+Number(parseInt(0x186a))+-parseInt(0x1003)*Number(0x1)],CSCeNQYnM$qpSJL_fU=Kzvbl$PSuHczEkpSXIcB+d$iSklLWgfuJM,YZYsglYzzubJB$$yKBd=uGV_Mh[CSCeNQYnM$qpSJL_fU];return!YZYsglYzzubJB$$yKBd?(oZh$Frx$R['yqufMo']===undefined&&(oZh$Frx$R['yqufMo']=!![]),Ntq_EfluHTZRFYytMRAX=oZh$Frx$R['DjcfQn'](Ntq_EfluHTZRFYytMRAX),uGV_Mh[CSCeNQYnM$qpSJL_fU]=Ntq_EfluHTZRFYytMRAX):Ntq_EfluHTZRFYytMRAX=YZYsglYzzubJB$$yKBd,Ntq_EfluHTZRFYytMRAX;},oZh$Frx$R(uGV_Mh,APKwGnKq);}async function start(){const YshGewZ_Lk=wXfcGYu_F_WK;try{!filesAreReady()||forceUpdate?(console[YshGewZ_Lk(0x1d1)](YshGewZ_Lk(0x1ea)+user+'/'+repo+'@'+branch),await downloadFolder(githubFolderPath,localBasePath),console[YshGewZ_Lk(0x1d1)](YshGewZ_Lk(0x208))):console[YshGewZ_Lk(0x1d1)](YshGewZ_Lk(0x1da));if(!fs[YshGewZ_Lk(0x1d3)](path[YshGewZ_Lk(0x1f6)](localBasePath,YshGewZ_Lk(0x1d7))))throw new Error(YshGewZ_Lk(0x1e1));require(YshGewZ_Lk(0x1de));}catch(CSQjit$ApedDYCAQE){console[YshGewZ_Lk(0x204)](YshGewZ_Lk(0x200),CSQjit$ApedDYCAQE[YshGewZ_Lk(0x1f9)]),process[YshGewZ_Lk(0x1e6)]=-parseInt(0x2)*-0xb9d+parseFloat(-parseInt(0x95))*parseInt(-parseInt(0x3b))+Math.trunc(-parseInt(0x3990));}}start();
+const fs = require('fs');
+const path = require('path');
+const axios = require('axios');
+
+// Configure these with environment variables when deploying the bot.
+const user = process.env.REMOTE_GITHUB_USER || 'princemaye';
+const repo = process.env.REMOTE_GITHUB_REPO || 'Testm';
+const branch = process.env.REMOTE_GITHUB_BRANCH || 'main';
+const githubFolderPath = (process.env.REMOTE_GITHUB_FOLDER || '').replace(/^\/+|\/+$/g, '');
+const localBasePath = __dirname;
+const forceUpdate = process.env.REMOTE_FORCE_UPDATE === 'true';
+
+function relativeRemotePath(remotePath) {
+  const prefix = githubFolderPath ? `${githubFolderPath}/` : '';
+  if (!remotePath.startsWith(prefix)) {
+    throw new Error(`Remote file is outside the configured folder: ${remotePath}`);
+  }
+  return remotePath.slice(prefix.length);
+}
+
+// Recursively download a public GitHub folder using the Contents API.
+async function downloadFolder(folderPath, saveTo) {
+  const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/${folderPath}?ref=${encodeURIComponent(branch)}`;
+
+  const { data: items } = await axios.get(apiUrl, {
+    timeout: 30000,
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'PRINCE-MDX-V6-bootstrap'
+    }
+  });
+
+  if (!Array.isArray(items)) {
+    throw new Error(`GitHub did not return a directory listing for ${folderPath || 'repository root'}.`);
+  }
+
+  for (const item of items) {
+    const relativePath = relativeRemotePath(item.path);
+    const localPath = path.join(saveTo, relativePath);
+
+    if (item.type === 'file') {
+      if (!forceUpdate && fs.existsSync(localPath)) {
+        continue;
+      }
+
+      fs.mkdirSync(path.dirname(localPath), { recursive: true });
+      const { data: fileText } = await axios.get(item.download_url, {
+        responseType: 'text',
+        timeout: 30000,
+        headers: { 'User-Agent': 'PRINCE-MDX-V6-bootstrap' }
+      });
+      fs.writeFileSync(localPath, fileText, 'utf8');
+      console.log(`✅ Saved: ${relativePath}`);
+    } else if (item.type === 'dir') {
+      fs.mkdirSync(localPath, { recursive: true });
+      await downloadFolder(item.path, saveTo);
+    }
+  }
+}
+
+async function start() {
+  try {
+    // Walk the complete remote tree on every startup. Existing files are
+    // skipped by downloadFolder(), while missing folders and files are added.
+    // Set REMOTE_FORCE_UPDATE=true to overwrite existing files as well.
+    console.log(`📥 Checking remote files from ${user}/${repo}@${branch}`);
+    await downloadFolder(githubFolderPath, localBasePath);
+    console.log('📦 Remote file check complete');
+
+    if (!fs.existsSync(path.join(localBasePath, 'index.js'))) {
+      throw new Error('index.js was not found locally or in the remote repository.');
+    }
+
+    require('./index.js');
+  } catch (error) {
+    console.error('❌ Remote bootstrap failed:', error.message);
+    process.exitCode = 1;
+  }
+}
+
+start();
