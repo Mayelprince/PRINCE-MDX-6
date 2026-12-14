@@ -3897,20 +3897,15 @@ await detectAndHandleSticker(client, originalStickerMessage ? { key: ms.key, mes
     },
 };
 
-const reply = async (teks) => {
+const reply = async (teks, options = {}) => {
     try {
-        if (typeof client.sendInappSignup !== 'function') {
-            throw new Error('client.sendInappSignup is not available');
-        }
-        await client.sendInappSignup(from, {
-            text: teks,
-            title: botSettings.botname || botname,
-            footer: botSettings.botname || botname,
-            quoted: ms
-        });
+        await client.sendMessage(
+            from,
+            { text: teks, ...options },
+            { quoted: ms }
+        );
     } catch (replyErr) {
-        console.error("reply sendInappSignup error:", replyErr);
-        await client.sendMessage(from, { text: teks }, { quoted: ms });
+        console.error("reply sendMessage error:", replyErr);
     }
 };
 
