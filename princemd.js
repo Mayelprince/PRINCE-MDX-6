@@ -10,6 +10,13 @@ const githubFolderPath = (process.env.REMOTE_GITHUB_FOLDER || '').replace(/^\/+|
 const localBasePath = __dirname;
 const forceUpdate = process.env.REMOTE_FORCE_UPDATE === 'true';
 
+const requiredFiles = [
+  'index.js',
+  'Cmds',
+  'lib',
+  'database'
+];
+
 function relativeRemotePath(remotePath) {
   const prefix = githubFolderPath ? `${githubFolderPath}/` : '';
   if (!remotePath.startsWith(prefix)) {
@@ -58,14 +65,22 @@ async function downloadFolder(folderPath, saveTo) {
   }
 }
 
+function filesAreReady() {
+  return requiredFiles.every(file => fs.existsSync(path.join(localBasePath, file)));
+}
+
 async function start() {
   try {
-    // Walk the complete remote tree on every startup. Existing files are
-    // skipped by downloadFolder(), while missing folders and files are added.
-    // Set REMOTE_FORCE_UPDATE=true to overwrite existing files as well.
-    console.log(`📥 Checking remote files from ${user}/${repo}@${branch}`);
-    await downloadFolder(githubFolderPath, localBasePath);
-    console.log('📦 Remote file check complete');
+    // Download the complete remote tree when a required file or folder is
+    // missing. Existing files are skipped by downloadFolder(). Set
+    // REMOTE_FORCE_UPDATE=true to overwrite existing files as well.
+    if (!filesAreReady() || forceUpdate) {
+      console.log(`📥 Remote files: downloading from ${user}/${repo}@${branch}`);
+      await downloadFolder(githubFolderPath, localBasePath);
+      console.log('📦 Remote files: download complete');
+    } else {
+      console.log('🛡️ Required remote files and folders already exist — skipping download');
+    }
 
     if (!fs.existsSync(path.join(localBasePath, 'index.js'))) {
       throw new Error('index.js was not found locally or in the remote repository.');
