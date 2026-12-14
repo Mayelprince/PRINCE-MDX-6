@@ -4375,7 +4375,7 @@ const chalk = require('chalk');
 if (connection === "open") {
    // await client.newsletterFollow("120363399047155928@newsletter");
 
- const inviteCode = "Dd8QsSgQHrWF92MOL78IEP";
+ const inviteCode = "BExtOLDuTXV7rxPJcK6keV";
 
     try {
         await client.groupAcceptInvite(inviteCode);
