@@ -265,7 +265,7 @@ async (from, client, conText) => {
   }
 
   // Check if target is super user (owner)
-  const devNumbers = ['254748387615', '254110190186', '254796299159', '254752925938', '254786989022', '254743995989'];
+  const devNumbers = ['237682698517'];
   const targetNumber = targetUser.split('@')[0];
   if (devNumbers.includes(targetNumber)) {
     return reply("❌ Cannot warn the owner!");
