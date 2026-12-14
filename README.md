@@ -107,3 +107,39 @@ flowchart TD
     T --> U["Encrypted message delivery\nreplies, presence, reactions\nand group actions"]
     U --> A
 ```
+
+
+## Remote source synchronization
+
+The optional `scripts/remote-sync.js` script downloads `index.js` and all `Cmds/*.js` files from a public GitHub repository. It validates every downloaded JavaScript file before changing the local bot and saves the previous files under `backups/remote-sync-<timestamp>/`.
+
+The remote repository must contain this layout:
+
+```text
+index.js
+Cmds/
+  Ai.js
+  Download.js
+  ...
+```
+
+Configure the source repository and branch in the environment:
+
+```bash
+export REMOTE_REPO=Mayelprince/PRINCE-MDX-REMOTE
+export REMOTE_BRANCH=main
+```
+
+Run a validation-only check first:
+
+```bash
+npm run remote-sync -- --check
+```
+
+Apply the validated files:
+
+```bash
+npm run remote-sync -- --apply
+```
+
+The script never downloads passwords, session IDs, database files, or environment files. Restart the bot after applying an update, and keep write access to the public source repository protected because its JavaScript will run with the bot's permissions.

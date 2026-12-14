@@ -8,6 +8,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "s": "node index.js",
     "start": "node index.js",
+    "remote-sync": "node scripts/remote-sync.js",
     "keith": "pm2 start index.js --attach --max-memory-restart 490M",
     "c": "tsc"
   },

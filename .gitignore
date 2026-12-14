@@ -11,3 +11,5 @@ logs/
 data/
 .DS_Store
 npm-debug.log*
+backups/
+.remote-sync-*
